@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心灵驿站 - 多人共享版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .form-container {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            border-color: #6a11cb;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.2);
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+        }
+        
+        .posts-container {
+            margin-top: 30px;
+        }
+        
+        .post {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #6a11cb;
+            transition: transform 0.3s;
+        }
+        
+        .post:hover {
+            transform: translateY(-3px);
+        }
+        
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .post-author {
+            font-weight: 600;
+            color: #6a11cb;
+        }
+        
+        .post-date {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .post-content {
+            color: #444;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+        
+        .empty-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+            font-style: italic;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #856404;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>心灵驿站 - GitHub共享版</h1>
+            <p class="subtitle">通过GitHub Pages分享心里话</p>
+        </header>
+        
+        <div class="content">
+            <div class="instructions">
+                <strong>使用说明：</strong> 将此链接分享给朋友，所有人都可以发布和查看心里话！<br>
+                <small>注意：数据保存在本地浏览器中，不同用户看到的内容可能不同</small>
+            </div>
+            
+            <div class="form-container">
+                <h2>分享你的心里话</h2>
+                <p style="margin-bottom: 20px; color: #666;">在这里，你可以匿名分享你的想法、感受和故事。</p>
+                
+                <form id="postForm">
+                    <div class="form-group">
+                        <label for="author">昵称 (可选)</label>
+                        <input type="text" id="author" placeholder="给自己取个昵称，或留空保持匿名">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="content">心里话 *</label>
+                        <textarea id="content" placeholder="写下你想说的话..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">发布心里话</button>
+                    <button type="button" class="btn btn-success" onclick="loadPosts()">刷新查看</button>
+                </form>
+            </div>
+            
+            <div class="posts-container">
+                <h2>大家的心里话 <button class="btn btn-success" onclick="loadPosts()">刷新</button></h2>
+                <div id="postsList">
+                    <div class="empty-message">正在加载心里话...</div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>心灵驿站 GitHub版 &copy; 2023 - 通过GitHub Pages部署</p>
+            <p style="font-size: 0.8rem; margin-top: 5px;">分享这个链接给你的朋友吧！</p>
+        </footer>
+    </div>
+
+    <script>
+        // 使用 localStorage 存储数据
+        // 注意：GitHub Pages 是静态托管，数据保存在每个用户的本地浏览器中
+        const STORAGE_KEY = 'heartStationGitHubPosts';
+        
+        // 从存储加载投稿
+        function loadPosts() {
+            const postsList = document.getElementById('postsList');
+            
+            try {
+                const posts = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+                
+                if (posts.length === 0) {
+                    postsList.innerHTML = '<div class="empty-message">还没有人分享心里话，成为第一个分享者吧！</div>';
+                    return;
+                }
+                
+                // 按时间倒序排列
+                posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+                
+                postsList.innerHTML = '';
+                posts.forEach((post, index) => {
+                    const postElement = document.createElement('div');
+                    postElement.className = 'post';
+                    
+                    const author = post.author || '匿名用户';
+                    const date = new Date(post.date).toLocaleString('zh-CN');
+                    
+                    postElement.innerHTML = `
+                        <div class="post-header">
+                            <span class="post-author">${author}</span>
+                            <span class="post-date">${date}</span>
+                        </div>
+                        <div class="post-content">${post.content}</div>
+                    `;
+                    
+                    postsList.appendChild(postElement);
+                });
+                
+            } catch (error) {
+                console.error('加载投稿失败:', error);
+                postsList.innerHTML = '<div class="empty-message">加载内容失败，请刷新页面重试</div>';
+            }
+        }
+        
+        // 处理表单提交
+        document.getElementById('postForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const author = document.getElementById('author').value.trim();
+            const content = document.getElementById('content').value.trim();
+            
+            if (!content) {
+                alert('请填写心里话内容！');
+                return;
+            }
+            
+            // 获取现有投稿
+            const posts = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            
+            // 添加新投稿
+            posts.push({
+                author: author || '匿名用户',
+                content: content,
+                date: new Date().toISOString()
+            });
+            
+            // 保存到存储
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+            
+            // 重新加载投稿列表
+            loadPosts();
+            
+            // 重置表单
+            document.getElementById('postForm').reset();
+            
+            // 显示成功消息
+            alert('心里话发布成功！');
+        });
+        
+        // 页面加载时加载投稿
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPosts();
+        });
+    </script>
+</body>
+</html>
